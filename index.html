@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LSSA ATM</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">LA</div>
+          <div>
+            <strong>LSSA ATM</strong>
+            <span>School banking portal</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a class="active" href="#overview" data-nav="overview">Overview</a>
+          <a href="#admin" data-nav="admin">Admin</a>
+          <a href="#student" data-nav="student">Student</a>
+          <a href="#parent" data-nav="parent">Parent Pay</a>
+          <a href="#receipts" data-nav="receipts">Receipts</a>
+          <a href="#settings" data-nav="settings">Settings</a>
+        </nav>
+
+        <div class="support-panel">
+          <span>Currency</span>
+          <strong>UGX</strong>
+          <small>Demo data is stored locally until Supabase is connected.</small>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Live prototype</p>
+            <h1>LSSA ATM</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" aria-label="Toggle privacy mode" title="Toggle privacy mode" data-action="privacy">P</button>
+            <button class="primary-button" type="button" data-action="open-student">Student Login</button>
+          </div>
+        </header>
+
+        <section class="account-hero" id="overview" aria-labelledby="overview-title">
+          <div>
+            <p class="eyebrow">Total student balances</p>
+            <h2 id="overview-title" data-total-balance>UGX 0</h2>
+            <p class="hero-note">Admin deposits, student transfers, withdrawals, and parent Pesapal deposits all post here in demo mode.</p>
+          </div>
+          <div class="quick-stats" aria-label="System summary">
+            <div>
+              <span>Students</span>
+              <strong data-student-count>0</strong>
+            </div>
+            <div>
+              <span>Transactions</span>
+              <strong data-transaction-count>0</strong>
+            </div>
+            <div>
+              <span>Receipts</span>
+              <strong data-receipt-count>0</strong>
+            </div>
+            <div>
+              <span>Fee account</span>
+              <strong data-fee-balance>UGX 0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="portal-grid">
+          <article class="panel" id="admin">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Admin desk</p>
+                <h2>Register Students And Deposit Funds</h2>
+              </div>
+              <span class="status-pill">Admin PIN: 0000</span>
+            </div>
+
+            <form class="inline-login" data-admin-login>
+              <label>
+                Admin account
+                <input name="adminAccount" value="ADMIN001" autocomplete="username" required />
+              </label>
+              <label>
+                Admin PIN
+                <input name="adminPin" type="password" value="0000" autocomplete="current-password" required />
+              </label>
+              <button class="secondary-button" type="submit">Unlock Admin</button>
+              <button class="ghost-button" type="button" data-action="admin-fingerprint-login">Fingerprint Login</button>
+            </form>
+
+            <div class="admin-tools" data-admin-tools hidden>
+              <form class="form-card" data-register-student>
+                <h3>Register Student</h3>
+                <label>
+                  Full name
+                  <input name="name" placeholder="Student name" required />
+                </label>
+                <label>
+                  Class
+                  <input name="className" placeholder="S.4 Blue" required />
+                </label>
+                <label>
+                  Student PIN
+                  <input name="pin" inputmode="numeric" minlength="4" maxlength="8" placeholder="4 to 8 digits" required />
+                </label>
+                <button class="primary-button full-width" type="submit">Create Account</button>
+              </form>
+
+              <form class="form-card" data-admin-deposit>
+                <h3>Admin Deposit</h3>
+                <label>
+                  Student account number
+                  <input name="account" list="student-accounts" placeholder="LSSA1001" required />
+                </label>
+                <label>
+                  Amount
+                  <input name="amount" inputmode="decimal" placeholder="50000" required />
+                </label>
+                <label>
+                  Note
+                  <input name="note" placeholder="School deposit" />
+                </label>
+                <button class="primary-button full-width" type="submit">Post Deposit</button>
+              </form>
+
+              <form class="form-card" data-admin-fee-withdraw>
+                <h3>Withdraw Transaction Fees</h3>
+                <div class="balance-strip">
+                  <span>Admin fee account</span>
+                  <strong data-admin-fee-balance>UGX 0</strong>
+                </div>
+                <label>
+                  Amount
+                  <input name="amount" inputmode="decimal" placeholder="1500" required />
+                </label>
+                <label>
+                  Note
+                  <input name="note" placeholder="Fee account withdrawal" />
+                </label>
+                <button class="primary-button full-width" type="submit">Print Fee Withdrawal Receipt</button>
+              </form>
+
+              <form class="form-card" data-admin-fingerprint>
+                <h3>Admin Fingerprint</h3>
+                <p class="muted-copy">Uses browser WebAuthn when available on HTTPS or localhost. A production backend must verify every fingerprint login challenge.</p>
+                <button class="secondary-button full-width" type="submit">Register Admin Fingerprint</button>
+              </form>
+            </div>
+          </article>
+
+          <article class="panel" id="student">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Student ATM</p>
+                <h2>Login, Transfer, Withdraw</h2>
+              </div>
+              <span class="status-pill good" data-student-session>Logged out</span>
+            </div>
+
+            <form class="inline-login" data-student-login>
+              <label>
+                Account number
+                <input name="account" list="student-accounts" autocomplete="username" placeholder="LSSA1001" required />
+              </label>
+              <label>
+                PIN
+                <input name="pin" type="password" autocomplete="current-password" required />
+              </label>
+              <button class="secondary-button" type="submit">Login</button>
+              <button class="ghost-button" type="button" data-action="student-fingerprint-login">Fingerprint Login</button>
+            </form>
+
+            <div class="student-console" data-student-console hidden>
+              <div class="student-summary">
+                <div>
+                  <span>Logged in student</span>
+                  <strong data-student-name>Not logged in</strong>
+                  <small data-student-details>Enter account number and PIN to view balance.</small>
+                </div>
+                <div class="balance-strip">
+                  <span>Current balance</span>
+                  <strong data-student-balance>UGX 0</strong>
+                </div>
+              </div>
+
+              <form class="form-card" data-student-transfer>
+                <h3>Transfer To Fellow Student</h3>
+                <label>
+                  Recipient account
+                  <input name="toAccount" list="student-accounts" placeholder="LSSA1002" required />
+                </label>
+                <label>
+                  Amount
+                  <input name="amount" inputmode="decimal" placeholder="10000" required />
+                </label>
+                <button class="primary-button full-width" type="submit">Send Money</button>
+              </form>
+
+              <form class="form-card" data-student-withdraw>
+                <h3>Withdraw Cash</h3>
+                <label>
+                  Amount
+                  <input name="amount" inputmode="decimal" placeholder="20000" required />
+                </label>
+                <button class="primary-button full-width" type="submit">Print Withdrawal Receipt</button>
+              </form>
+
+              <form class="form-card" data-student-fingerprint>
+                <h3>Student Fingerprint</h3>
+                <button class="secondary-button full-width" type="submit">Register Student Fingerprint</button>
+              </form>
+            </div>
+          </article>
+        </section>
+
+        <section class="portal-grid">
+          <article class="panel" id="parent">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Parent portal</p>
+                <h2>Deposit With Pesapal</h2>
+              </div>
+              <span class="status-pill warning">Sandbox placeholder</span>
+            </div>
+            <form class="payment-form" data-parent-pay>
+              <label>
+                Student account number
+                <input name="account" list="student-accounts" placeholder="LSSA1001" required />
+              </label>
+              <label>
+                Amount
+                <input name="amount" inputmode="decimal" placeholder="100000" required />
+              </label>
+              <label>
+                Parent telephone number
+                <input name="phone" inputmode="tel" placeholder="+256700000000" required />
+              </label>
+              <button class="primary-button full-width" type="submit">Pay Now</button>
+            </form>
+            <p class="muted-copy">When connected, this button should call your backend, which creates the Pesapal order and redirects the parent to Pesapal checkout.</p>
+          </article>
+
+          <article class="panel" id="settings">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Connections</p>
+                <h2>Supabase And Pesapal</h2>
+              </div>
+              <span class="status-pill" data-storage-mode>Local demo</span>
+            </div>
+            <div class="gateway-card">
+              <div>
+                <span>Supabase URL</span>
+                <strong data-supabase-url>Not configured</strong>
+              </div>
+              <div>
+                <span>Pesapal callback</span>
+                <strong>https://your-domain.com/api/pesapal/callback</strong>
+              </div>
+              <div>
+                <span>Receipt storage</span>
+                <strong>Supabase table or private storage bucket</strong>
+              </div>
+            </div>
+            <button class="secondary-button full-width" type="button" data-action="show-config">Show Configuration Notes</button>
+          </article>
+        </section>
+
+        <section class="panel" id="transactions">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Ledger</p>
+              <h2>Transactions</h2>
+            </div>
+            <button class="ghost-button" type="button" data-action="export-transactions">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Account</th>
+                  <th>Description</th>
+                  <th class="amount-cell">Amount</th>
+                </tr>
+              </thead>
+              <tbody data-transactions></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="receipts">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Archive</p>
+              <h2>Stored Receipts</h2>
+            </div>
+            <button class="ghost-button" type="button" data-action="clear-demo-data">Reset Demo Data</button>
+          </div>
+          <div class="receipt-list" data-receipts></div>
+        </section>
+      </main>
+    </div>
+
+    <datalist id="student-accounts" data-account-list></datalist>
+
+    <dialog class="receipt-dialog" data-receipt-dialog>
+      <div data-receipt-print></div>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" data-action="print-receipt">Print</button>
+        <button class="ghost-button" type="button" data-action="close-receipt">Close</button>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+    <script src="app.js"></script>
+  </body>
+</html>
